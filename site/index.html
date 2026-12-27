@@ -36,9 +36,10 @@
         padding: 2rem 1.25rem;
       }
       main {
-        width: min(40rem, 100%);
+        width: min(46rem, 100%);
         background: var(--card);
         border: 1px solid var(--line);
+        border-top: 4px solid var(--accent);
         border-radius: 1rem;
         padding: 2rem 1.75rem;
       }
@@ -59,13 +60,19 @@
       dl {
         margin: 1.5rem 0 0;
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.75rem;
       }
       div.row {
         display: grid;
         gap: 0.15rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--line);
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+      }
+      div.row.wide { grid-column: 1 / -1; }
+      @media (max-width: 40rem) {
+        dl { grid-template-columns: 1fr; }
       }
       dt {
         font-family: ui-sans-serif, system-ui, sans-serif;
@@ -74,7 +81,7 @@
         text-transform: uppercase;
         color: var(--muted);
       }
-      dd { margin: 0; }
+      dd { margin: 0; overflow-wrap: anywhere; }
       a { color: var(--accent); }
     </style>
   </head>
@@ -96,7 +103,7 @@
           <dt>Deploy folder</dt>
           <dd>public_html/projects/test</dd>
         </div>
-        <div class="row">
+        <div class="row wide">
           <dt>Public URL</dt>
           <dd><a href="https://niklouch.com/projects/test/">https://niklouch.com/projects/test/</a></dd>
         </div>
