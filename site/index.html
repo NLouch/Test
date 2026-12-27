@@ -83,6 +83,12 @@
       }
       dd { margin: 0; overflow-wrap: anywhere; }
       a { color: var(--accent); }
+      p.note {
+        margin: 1.25rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.95rem;
+      }
     </style>
   </head>
   <body>
@@ -107,7 +113,12 @@
           <dt>Public URL</dt>
           <dd><a href="https://niklouch.com/projects/test/">https://niklouch.com/projects/test/</a></dd>
         </div>
+        <div class="row wide">
+          <dt>How it publishes</dt>
+          <dd>development → pull request → main</dd>
+        </div>
       </dl>
+      <p class="note">This line was added on development and appears here only after that pull request is merged.</p>
     </main>
   </body>
 </html>
